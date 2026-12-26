@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Z.A.B | indie sounds from new hampshire</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts for 2010s Indie-Folk Aesthetic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --font-display: 'Fraunces', serif;
+      --font-hand: 'Caveat', cursive;
+      --font-sans: 'Inter', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      min-height: 100vh;
+      transition: background 1s ease;
+    }
+
+    .font-display { font-family: var(--font-display); }
+    .font-hand { font-family: var(--font-hand); }
+
+    /* Subtle vintage film grain overlay */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Polaroid frame styling */
+    .polaroid {
+      background: #fdfbf7;
+      padding: 12px 12px 42px 12px;
+      box-shadow: 0 14px 32px rgba(28, 25, 23, 0.22), 0 2px 6px rgba(28, 25, 23, 0.12);
+      transform: rotate(-2.2deg);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+    .polaroid:hover {
+      transform: rotate(0deg) scale(1.02);
+      box-shadow: 0 20px 40px rgba(28, 25, 23, 0.28);
+    }
+
+    /* Frosted vintage paper card */
+    .vintage-card {
+      background: rgba(253, 250, 243, 0.84);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 12px 30px rgba(28, 25, 23, 0.14);
+    }
+
+    /* Seasonal Background Gradients */
+    body.season-summer {
+      background: linear-gradient(180deg, #38bdf8 0%, #bae6fd 100%);
+    }
+    body.season-spring {
+      background: linear-gradient(180deg, #38bdf8 0%, #bae6fd 100%);
+    }
+    body.season-fall {
+      background: linear-gradient(180deg, #38bdf8 0%, #bae6fd 100%);
+    }
+    body.season-winter {
+      background: linear-gradient(180deg, #38bdf8 0%, #bae6fd 100%);
+    }
+
+    /* Seasonal Animations */
+    @keyframes sunPulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 35px rgba(254, 240, 138, 0.95)); }
+      50% { transform: scale(1.06); filter: drop-shadow(0 0 55px rgba(251, 191, 36, 1)); }
+    }
+    .animate-sun {
+      animation: sunPulse 5s ease-in-out infinite;
+    }
+
+    @keyframes sway {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(4deg); }
+    }
+    .animate-sway {
+      transform-origin: bottom center;
+      animation: sway 3.5s ease-in-out infinite;
+    }
+
+    @keyframes fallLeaf {
+      0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      50% { transform: translateY(45vh) translateX(40px) rotate(180deg); }
+      90% { opacity: 0.9; }
+      100% { transform: translateY(105vh) translateX(-25px) rotate(360deg); opacity: 0; }
+    }
+    .falling-leaf {
+      position: fixed;
+      top: -10vh;
+      pointer-events: none;
+      animation: fallLeaf linear infinite;
+    }
+
+    @keyframes snowFall {
+      0% { transform: translateY(-10vh) translateX(0); opacity: 0; }
+      15% { opacity: 0.9; }
+      100% { transform: translateY(105vh) translateX(30px); opacity: 0.2; }
+    }
+    .snowflake {
+      position: fixed;
+      top: -10vh;
+      background: white;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: snowFall linear infinite;
+    }
+
+    @keyframes skiSlope {
+      0% { transform: translate(-20vw, -6vh) scale(0.7); opacity: 0; }
+      10% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translate(110vw, 18vh) scale(1.1); opacity: 0; }
+    }
+    .skier {
+      position: absolute;
+      animation: skiSlope linear infinite;
+    }
+
+    /* Hide scrollbar cleanly for modals */
+    .modal-scroll::-webkit-scrollbar { width: 6px; }
+    .modal-scroll::-webkit-scrollbar-thumb { background: rgba(120, 113, 108, 0.35); border-radius: 9999px; }
+
+    /* Classic Highway Sign Styling */
+    .exit-sign {
+      background-color: #006747;
+      border: 3px solid #f8fafc;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      border-radius: 10px;
+      color: #f8fafc;
+      font-family: 'Inter', sans-serif;
+      transition: background-color 0.8s ease, box-shadow 0.8s ease, border-color 0.8s ease;
+    }
+
+    /* Custom Toggle Switch */
+    .toggle-checkbox:checked {
+      right: 0;
+      border-color: #15803d;
+    }
+    .toggle-checkbox:checked + .toggle-label {
+      background-color: #15803d;
+    }
+
+    /* Night Mode Overlays & Twinkling Stars */
+    body.time-night.season-summer {
+      background: linear-gradient(180deg, #09090d 0%, #0f1018 100%);
+    }
+    body.time-night.season-spring {
+      background: linear-gradient(180deg, #09090d 0%, #0f1018 100%);
+    }
+    body.time-night.season-fall {
+      background: linear-gradient(180deg, #09090d 0%, #0f1018 100%);
+    }
+    body.time-night.season-winter {
+      background: linear-gradient(180deg, #09090d 0%, #0f1018 100%);
+    }
+
+    body.time-night {
+      color: #f1f5f9;
+    }
+    body.time-night .vintage-card {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      color: #f1f5f9;
+    }
+    body.time-night .polaroid {
+      background: #e7e5e4;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55);
+    }
+    body.time-night .exit-sign {
+      background-color: #064e3b;
+      border-color: #cbd5e1;
+      box-shadow: 0 0 22px rgba(226, 232, 240, 0.22), 0 8px 24px rgba(0, 0, 0, 0.65);
+    }
+    body.time-night .night-text-light {
+      color: #f8fafc !important;
+    }
+    body.time-night .night-text-muted {
+      color: #cbd5e1 !important;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+    .star {
+      position: fixed;
+      background: #fffbeb;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: twinkle ease-in-out infinite;
+      box-shadow: 0 0 6px rgba(254, 243, 199, 0.8);
+    }
+
+    @keyframes moonGlow {
+      0%, 100% { filter: drop-shadow(0 0 24px rgba(226, 232, 240, 0.55)); }
+      50% { filter: drop-shadow(0 0 38px rgba(254, 249, 195, 0.75)); }
+    }
+    .animate-moon {
+      animation: moonGlow 6s ease-in-out infinite;
+    }
+
+    /* Bulletproof shutdown safeguard: strictly hidden unless body has .site-shutdown */
+    #shutdown-overlay {
+      display: none !important;
+    }
+    body.site-shutdown #shutdown-overlay {
+      display: flex !important;
+    }
+  </style>
+</head>
+<body class="season-summer time-day text-stone-800 antialiased relative">
+
+  <!-- Subtle Grain Overlay -->
+  <div class="film-grain"></div>
+
+  <!-- ================= FULL-SCREEN SHUTDOWN VIEW ================= -->
+  <div id="shutdown-overlay" class="hidden fixed inset-0 z-40 flex flex-col items-center justify-center px-4 sm:px-6 text-center bg-stone-900/45 backdrop-blur-[2px]" style="display: none;">
+    <div class="vintage-card rounded-3xl px-7 py-11 sm:px-14 sm:py-14 max-w-md w-full shadow-2xl border border-white/70">
+      <p class="font-hand text-2xl sm:text-3xl text-amber-700 night-text-muted mb-1">Z.A.B • exit 32, nh</p>
+      <h1 class="font-display text-4xl sm:text-6xl font-extrabold lowercase tracking-tight text-stone-900 night-text-light leading-tight">
+        come back later
+      </h1>
+      <p class="mt-4 text-sm text-stone-600 night-text-muted font-medium">
+        we're out in the white mountains right now. check back soon.
+      </p>
+    </div>
+
+    <!-- Discreet Admin Button on Shutdown Screen -->
+    <button type="button" onclick="openAdminAuth()" class="fixed bottom-5 right-5 sm:bottom-7 sm:right-7 px-4 py-2.5 rounded-lg bg-stone-900/80 hover:bg-stone-900 text-amber-50 hover:text-white text-xs font-medium tracking-wide border border-white/25 backdrop-blur-sm transition shadow-md touch-manipulation">
+      admin
+    </button>
+  </div>
+
+  <!-- ================= SCENIC BACKGROUND: NEW HAMPSHIRE EXIT 32 ================= -->
+  <div id="scenic-bg" class="fixed inset-0 -z-10 overflow-hidden pointer-events-none select-none">
+
+    <!-- NIGHT: Twinkling Stars Layer -->
+    <div id="night-stars" class="hidden fixed inset-0 pointer-events-none"></div>
+
+    <!-- NIGHT: Glowing Crescent Moon -->
+    <div id="night-moon" class="hidden absolute top-14 right-6 sm:top-16 sm:right-24 w-24 h-24 sm:w-36 sm:h-36 animate-moon">
+      <svg viewBox="0 0 120 120" class="w-full h-full">
+        <path d="M72 18 A42 42 0 1 0 102 82 A34 34 0 1 1 72 18 Z" fill="#fef9c3" />
+      </svg>
+    </div>
+
+    <!-- Dynamic Particle Layer (Leaves / Snow) -->
+    <div id="particle-layer" class="fixed inset-0 pointer-events-none"></div>
+
+    <!-- SUMMER: Big Glowing Sun -->
+    <div id="summer-sun" class="season-element hidden absolute top-14 right-8 sm:top-16 sm:right-24 w-32 h-32 sm:w-44 sm:h-44 animate-sun">
+      <svg viewBox="0 0 120 120" class="w-full h-full">
+        <circle cx="60" cy="60" r="36" fill="#fef08a" />
+        <circle cx="60" cy="60" r="46" fill="#fde047" opacity="0.4" />
+        <g stroke="#fef08a" stroke-width="3" stroke-linecap="round" opacity="0.7">
+          <line x1="60" y1="6" x2="60" y2="16" />
+          <line x1="60" y1="104" x2="60" y2="114" />
+          <line x1="6" y1="60" x2="16" y2="60" />
+          <line x1="104" y1="60" x2="114" y2="60" />
+          <line x1="22" y1="22" x2="29" y2="29" />
+          <line x1="91" y1="91" x2="98" y2="98" />
+          <line x1="22" y1="98" x2="29" y2="91" />
+          <line x1="91" y1="29" x2="98" y2="22" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- WINTER: Skiers animating across the slope -->
+    <div id="winter-skiers" class="season-element hidden absolute bottom-24 sm:bottom-32 inset-x-0 h-48 overflow-hidden pointer-events-none">
+      <div class="skier text-3xl sm:text-4xl" style="top: 10%; animation-duration: 9s; animation-delay: 0s;">⛷️</div>
+      <div class="skier text-2xl sm:text-3xl" style="top: 38%; animation-duration: 12s; animation-delay: 3.5s;">⛷️</div>
+      <div class="skier text-3xl" style="top: 62%; animation-duration: 10.5s; animation-delay: 6.2s;">🏂</div>
+    </div>
+
+    <!-- Layered White Mountains SVG -->
+    <svg viewBox="0 0 1440 420" preserveAspectRatio="none" class="absolute bottom-0 left-0 w-full h-[46vh] sm:h-[52vh]">
+      <!-- Back Range -->
+      <path id="mtn-back" d="M0,260 L180,140 L340,220 L540,95 L740,210 L960,110 L1180,205 L1340,135 L1440,190 L1440,420 L0,420 Z" fill="#15803d" />
+      <!-- Mid Range -->
+      <path id="mtn-mid" d="M0,310 L210,195 L420,280 L650,155 L880,270 L1100,170 L1320,260 L1440,220 L1440,420 L0,420 Z" fill="#166534" />
+      <!-- Front Ridge -->
+      <path id="mtn-front" d="M0,350 L260,265 L520,335 L780,245 L1060,330 L1280,275 L1440,320 L1440,420 L0,420 Z" fill="#14532d" />
+      <!-- Winter Snow Caps -->
+      <g id="winter-caps" class="season-element hidden" fill="#f8fafc" opacity="0.92">
+        <path d="M540,95 L485,126 L515,134 L540,118 L565,136 L595,127 Z" />
+        <path d="M960,110 L908,142 L938,148 L960,134 L986,150 L1012,140 Z" />
+        <path d="M650,155 L600,185 L630,192 L650,178 L675,194 L700,184 Z" />
+        <path d="M1100,170 L1052,198 L1078,204 L1100,190 L1124,205 L1148,196 Z" />
+      </g>
+    </svg>
+
+    <!-- SPRING: Pretty Flowers Row -->
+    <div id="spring-flowers" class="season-element hidden absolute bottom-0 inset-x-0 flex items-end justify-around px-2 sm:px-8 overflow-hidden pointer-events-none"></div>
+
+    <!-- EXIT 32 NEW HAMPSHIRE HIGHWAY SIGN -->
+    <div class="absolute bottom-6 left-4 sm:bottom-10 sm:left-10 flex flex-col items-center pointer-events-none">
+      <div class="exit-sign px-4 py-2.5 sm:px-5 sm:py-3 text-center leading-tight">
+        <div class="text-[10px] sm:text-xs font-bold uppercase tracking-widest opacity-95">EXIT 32</div>
+        <div class="text-xs sm:text-sm font-extrabold tracking-wide mt-0.5">Lincoln / Woodstock</div>
+        <div class="text-[9px] sm:text-[10px] font-semibold uppercase tracking-widest opacity-85 mt-0.5">New Hampshire</div>
+      </div>
+      <!-- Sign Posts -->
+      <div class="flex justify-between w-16 sm:w-20">
+        <div class="w-1.5 h-10 sm:h-12 bg-stone-500 shadow"></div>
+        <div class="w-1.5 h-10 sm:h-12 bg-stone-500 shadow"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= HEADER NAVIGATION ================= -->
+  <header id="main-header" class="relative z-20 max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-3 flex flex-wrap items-center justify-between gap-3">
+    <button onclick="switchPage('home')" class="flex items-center gap-2 group focus:outline-none">
+      <span class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight drop-shadow-sm">
+        <span class="text-orange-500">Z</span><span class="text-stone-600 night-text-muted">.</span><span class="text-teal-500">A</span><span class="text-stone-600 night-text-muted">.</span><span class="text-pink-500">B</span>
+      </span>
+      <span id="season-badge" class="text-[10px] sm:text-xs font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/70 text-stone-700 backdrop-blur-sm border border-white/60">
+        summer
+      </span>
+    </button>
+
+    <nav class="flex items-center gap-1.5 sm:gap-2 bg-white/65 backdrop-blur-md px-2 py-1.5 rounded-xl border border-white/60 shadow-sm text-xs sm:text-sm font-medium">
+      <button id="nav-home" onclick="switchPage('home')" class="px-2.5 py-1.5 rounded-lg bg-stone-800 text-amber-50 transition">
+        Home
+      </button>
+      <button id="nav-contact" onclick="switchPage('contact')" class="px-2.5 py-1.5 rounded-lg text-stone-700 hover:bg-stone-800/10 transition">
+        Contact
+      </button>
+      <a id="nav-insta" href="https://www.instagram.com/zoey.abbie.bailey?gwpx=MTJkMHA4cjgyMzJhYw%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg text-stone-700 hover:bg-stone-800/10 transition inline-flex items-center gap-1">
+        <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
+        <span class="hidden sm:inline">Insta</span>
+      </a>
+      <button onclick="openAdminAuth()" class="px-2.5 py-1.5 rounded-lg text-stone-700 hover:bg-stone-800/10 transition inline-flex items-center gap-1">
+        <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+        <span>Admin</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main id="main-content" class="relative z-20 max-w-5xl mx-auto px-4 sm:px-6 pt-4 pb-24">
+
+    <!-- HOME PAGE -->
+    <section id="page-home" class="space-y-8 sm:space-y-10">
+      <!-- Hero Heading -->
+      <div class="text-center max-w-2xl mx-auto pt-2 sm:pt-4">
+        <h1 class="font-display text-5xl sm:text-7xl font-extrabold tracking-tight drop-shadow-sm">
+          <span class="text-orange-500">Z</span><span class="text-stone-700 night-text-muted">.</span><span class="text-teal-500">A</span><span class="text-stone-700 night-text-muted">.</span><span class="text-pink-500">B</span>
+        </h1>
+        <p id="display-tagline" class="mt-2 font-hand text-2xl sm:text-3xl text-stone-800 night-text-light drop-shadow-sm">
+          indie sounds from the mountains of new hampshire
+        </p>
+
+        <!-- Action Pills -->
+        <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+          <a id="display-spotify-profile-btn" href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-md transition">
+            <i data-lucide="music" class="w-4 h-4"></i>
+            Listen on Spotify
+          </a>
+          <a id="display-insta-btn" href="https://www.instagram.com/zoey.abbie.bailey?gwpx=MTJkMHA4cjgyMzJhYw%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-rose-500 hover:bg-rose-600 text-white font-semibold text-sm shadow-md transition">
+            <i data-lucide="instagram" class="w-4 h-4"></i>
+            @zoey.abbie.bailey
+          </a>
+        </div>
+      </div>
+
+      <!-- Featured Grid: Polaroid Photo + Latest Release -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+        <!-- Polaroid Band Photo -->
+        <div id="section-photo" class="flex justify-center">
+          <figure class="polaroid rounded-sm max-w-sm w-full">
+            <img id="display-band-photo" src="GEM_PHOTO_678167E5-9BC1-46C7-AA07-88AAB4F99615_L0_001_B22F49F5-57A6-4D7D-BCDC-FFB63C40F928_IMG_2260.heic" onerror="this.onerror=null;this.src='https://placehold.co/600x480/d6d3d1/44403c?text=Z.A.B';" alt="Z.A.B band photo" class="w-full aspect-[4/3] object-cover rounded-[2px]" />
+            <figcaption id="display-photo-caption" class="mt-3 text-center font-hand text-2xl text-stone-700">
+              summer jam off exit 32, nh
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Latest Song / Album Card -->
+        <div id="section-music" class="vintage-card rounded-3xl p-5 sm:p-7 flex flex-col sm:flex-row items-center gap-5">
+          <img id="display-album-cover" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=500&q=80" onerror="this.onerror=null;this.src='https://placehold.co/300x300/fde68a/78350f?text=Z.A.B';" alt="Latest release artwork" class="w-32 h-32 sm:w-36 sm:h-36 object-cover rounded-2xl shadow-md flex-shrink-0" />
+          <div class="text-center sm:text-left space-y-2 flex-1">
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">
+              Latest Release
+            </span>
+            <h2 id="display-release-title" class="font-display text-2xl font-bold text-stone-900 night-text-light leading-tight">
+              Golden Hour on the Kanc
+            </h2>
+            <p id="display-release-meta" class="text-sm text-stone-600 night-text-muted">
+              New Single • Recorded in Lincoln, NH
+            </p>
+            <div class="pt-2">
+              <a id="display-release-link" href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-amber-50 font-semibold text-sm shadow transition">
+                <i data-lucide="play" class="w-4 h-4"></i>
+                Listen Now
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT PAGE -->
+    <section id="page-contact" class="hidden max-w-2xl mx-auto pt-4">
+      <div class="vintage-card rounded-3xl p-6 sm:p-10 space-y-6">
+        <div class="text-center space-y-1">
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900 night-text-light">say hey to Z.A.B</h2>
+          <p class="text-sm text-stone-600 night-text-muted">booking, collabs, or just want to talk white mountains hikes</p>
+        </div>
+
+        <form onsubmit="handleContactSubmit(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wide text-stone-600 night-text-muted mb-1">Your Name</label>
+            <input type="text" required placeholder="Your name" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 bg-white/90 text-stone-900 focus:ring-2 focus:ring-amber-500 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wide text-stone-600 night-text-muted mb-1">Email</label>
+            <input type="email" required placeholder="you@example.com" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 bg-white/90 text-stone-900 focus:ring-2 focus:ring-amber-500 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wide text-stone-600 night-text-muted mb-1">Message</label>
+            <textarea rows="4" required placeholder="Write your message..." class="w-full px-4 py-2.5 rounded-xl border border-stone-300 bg-white/90 text-stone-900 focus:ring-2 focus:ring-amber-500 outline-none"></textarea>
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold shadow-sm transition">
+            Send Message
+          </button>
+          <p id="contact-success" class="hidden text-center text-sm font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl py-2.5">
+            Thanks for reaching out! Your message is in Z.A.B's inbox.
+          </p>
+        </form>
+
+        <div class="pt-4 border-t border-stone-300/60 flex flex-wrap items-center justify-center gap-4 text-sm font-medium">
+          <a id="contact-insta-link" href="https://www.instagram.com/zoey.abbie.bailey?gwpx=MTJkMHA4cjgyMzJhYw%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-rose-600 hover:underline">
+            <i data-lucide="instagram" class="w-4 h-4"></i> Instagram
+          </a>
+          <a id="contact-spotify-link" href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-emerald-700 hover:underline">
+            <i data-lucide="music" class="w-4 h-4"></i> Spotify
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= ADMIN LOGIN MODAL ================= -->
+  <div id="admin-auth-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-stone-950/60 backdrop-blur-sm p-4">
+    <div class="bg-[#fdfaf3] text-stone-800 rounded-3xl shadow-2xl border border-stone-200 w-full max-w-sm p-6 sm:p-7 space-y-5">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-xl font-bold flex items-center gap-2">
+          <i data-lucide="lock" class="w-5 h-5 text-amber-600"></i>
+          Admin Login
+        </h3>
+        <button onclick="closeAdminAuth()" class="text-stone-400 hover:text-stone-700 p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-stone-500 uppercase mb-1">Password</label>
+          <input id="admin-password-input" type="password" required placeholder="Enter password" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-amber-500 outline-none" />
+        </div>
+        <p id="admin-auth-error" class="hidden text-xs font-semibold text-rose-600">
+          Incorrect password. Please try again.
+        </p>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-stone-900 hover:bg-stone-800 text-amber-50 font-semibold transition">
+          Unlock Admin
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= ADMIN DASHBOARD FULL PAGE ================= -->
+  <div id="admin-panel-modal" class="hidden fixed inset-0 z-50 bg-[#fdfaf3] text-stone-800 flex flex-col overflow-hidden">
+
+    <!-- Full-Page Top Header -->
+    <header class="px-4 sm:px-8 py-4 bg-stone-900 text-amber-50 flex flex-wrap items-center justify-between gap-3 shadow-md flex-shrink-0">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center">
+          <i data-lucide="sliders-horizontal" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="font-display text-xl sm:text-2xl font-bold leading-tight">Z.A.B admin dashboard</h3>
+          <div class="flex items-center gap-1.5 text-[11px] font-sans">
+            <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span>
+            <span id="sync-status-text" class="text-stone-300">Connecting...</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button type="button" onclick="saveAdminChanges()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold shadow-sm text-xs sm:text-sm transition">
+          Save Changes
+        </button>
+        <button type="button" onclick="closeAdminPanel()" class="px-3.5 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-amber-50 font-medium text-xs sm:text-sm border border-stone-700 transition">
+          Back to Site
+        </button>
+        <button type="button" onclick="logoutAdmin()" class="text-xs px-3 py-2 rounded-xl bg-stone-700 hover:bg-stone-600 transition font-medium">
+          Log Out
+        </button>
+      </div>
+    </header>
+
+    <!-- Full-Page Scrollable Body -->
+    <div class="flex-1 overflow-y-auto modal-scroll bg-stone-100/80">
+      <div class="max-w-5xl mx-auto p-4 sm:p-8 space-y-6 text-sm pb-20">
+
+        <!-- Status Toast inside Admin -->
+        <div id="admin-save-toast" class="hidden p-3.5 rounded-2xl bg-emerald-100 border border-emerald-300 text-emerald-900 text-center font-semibold text-sm shadow-sm">
+          Changes saved & updated live!
+        </div>
+
+        <!-- 0. Whole-Website Shutdown Control -->
+        <div id="shutdown-control-card" class="bg-rose-50/90 rounded-2xl p-5 sm:p-6 border border-rose-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h4 class="font-semibold text-base text-stone-900 flex items-center gap-2">
+              <i data-lucide="power" class="w-4 h-4 text-rose-600" id="shutdown-icon"></i>
+              <span id="shutdown-status-title">Website Status: Online</span>
+            </h4>
+            <p id="shutdown-status-desc" class="text-xs sm:text-sm text-stone-600 mt-1">
+              Shut down the entire site to display a "come back later" screen.
+            </p>
+          </div>
+          <button type="button" id="toggle-shutdown-btn" onclick="toggleWebsiteShutdown()" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold shadow-sm transition text-xs sm:text-sm whitespace-nowrap">
+            Shut Down Website
+          </button>
+        </div>
+
+        <!-- INBOX SECTION -->
+        <div class="bg-white rounded-3xl p-5 sm:p-7 border border-stone-200 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-stone-100">
+            <h4 class="font-display text-xl font-bold text-stone-900 flex items-center gap-2">
+              <i data-lucide="inbox" class="w-5 h-5 text-amber-600"></i>
+              Contact Inbox
+              <span id="inbox-count-badge" class="text-xs font-sans font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">0</span>
+            </h4>
+            <button type="button" onclick="clearInboxMessages()" class="text-xs font-semibold text-stone-500 hover:text-rose-600 transition">
+              Clear All Messages
+            </button>
+          </div>
+          <div id="admin-inbox-list" class="space-y-3 max-h-96 overflow-y-auto modal-scroll pr-1">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Spread-Out Two-Column Grid for Appearance & Visibility -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- 1. Seasonal Switcher -->
+          <div class="bg-white rounded-3xl p-5 sm:p-7 border border-stone-200 shadow-sm">
+            <h4 class="font-display text-lg font-bold text-stone-800 mb-4 flex items-center gap-2">
+              <i data-lucide="sun-medium" class="w-5 h-5 text-amber-600"></i>
+              Exit 32 Season Theme
+            </h4>
+            <div class="grid grid-cols-2 gap-3">
+              <button type="button" onclick="setSeason('spring')" data-season-btn="spring" class="season-btn px-3 py-3 rounded-xl border border-stone-200 font-medium hover:bg-pink-50 transition flex flex-col items-center gap-1">
+                <span class="text-2xl">🌼</span>
+                <span>Spring</span>
+              </button>
+              <button type="button" onclick="setSeason('summer')" data-season-btn="summer" class="season-btn px-3 py-3 rounded-xl border border-stone-200 font-medium hover:bg-amber-50 transition flex flex-col items-center gap-1">
+                <span class="text-2xl">☀️</span>
+                <span>Summer</span>
+              </button>
+              <button type="button" onclick="setSeason('fall')" data-season-btn="fall" class="season-btn px-3 py-3 rounded-xl border border-stone-200 font-medium hover:bg-orange-50 transition flex flex-col items-center gap-1">
+                <span class="text-2xl">🍂</span>
+                <span>Fall</span>
+              </button>
+              <button type="button" onclick="setSeason('winter')" data-season-btn="winter" class="season-btn px-3 py-3 rounded-xl border border-stone-200 font-medium hover:bg-sky-50 transition flex flex-col items-center gap-1">
+                <span class="text-2xl">⛷️</span>
+                <span>Winter</span>
+              </button>
+            </div>
+
+            <!-- Day / Night Mode Toggle -->
+            <div class="mt-5 pt-5 border-t border-stone-100">
+              <h4 class="font-semibold text-stone-800 mb-3 flex items-center gap-2">
+                <i data-lucide="moon" class="w-4 h-4 text-indigo-600"></i>
+                Time of Day
+              </h4>
+              <div class="grid grid-cols-2 gap-3">
+                <button type="button" onclick="setTimeOfDay('day')" data-time-btn="day" class="time-btn px-3 py-3 rounded-xl border border-stone-200 font-medium hover:bg-amber-50 transition flex items-center justify-center gap-2">
+                  <span class="text-lg">☀️</span>
+                  <span>Day Mode</span>
+                </button>
+                <button type="button" onclick="setTimeOfDay('night')" data-time-btn="night" class="time-btn px-3 py-3 rounded-xl border border-stone-200 font-medium hover:bg-indigo-50 transition flex items-center justify-center gap-2">
+                  <span class="text-lg">🌙</span>
+                  <span>Night Mode</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Shut Down / Add Sections Toggles -->
+          <div class="bg-white rounded-3xl p-5 sm:p-7 border border-stone-200 shadow-sm flex flex-col justify-between space-y-4">
+            <div class="space-y-4">
+              <h4 class="font-display text-lg font-bold text-stone-800 flex items-center gap-2">
+                <i data-lucide="eye" class="w-5 h-5 text-emerald-700"></i>
+                Homepage Sections
+              </h4>
+              <label class="flex items-center justify-between cursor-pointer py-2 px-3 rounded-xl bg-stone-50 border border-stone-100">
+                <span class="text-stone-700 font-medium">Show Polaroid Band Photo</span>
+                <input id="toggle-photo" type="checkbox" class="w-5 h-5 accent-emerald-700 rounded" />
+              </label>
+              <label class="flex items-center justify-between cursor-pointer py-2 px-3 rounded-xl bg-stone-50 border border-stone-100">
+                <span class="text-stone-700 font-medium">Show Most Recent Song / Album</span>
+                <input id="toggle-music" type="checkbox" class="w-5 h-5 accent-emerald-700 rounded" />
+              </label>
+              <label class="flex items-center justify-between cursor-pointer py-2 px-3 rounded-xl bg-stone-50 border border-stone-100">
+                <span class="text-stone-700 font-medium">Show Spotify Profile Button</span>
+                <input id="toggle-spotify-btn" type="checkbox" class="w-5 h-5 accent-emerald-700 rounded" />
+              </label>
+            </div>
+
+            <div class="pt-4 border-t border-stone-100">
+              <label class="block text-xs font-semibold text-stone-500 uppercase mb-1.5">Change Admin Password (optional)</label>
+              <input id="edit-new-password" type="password" placeholder="Leave blank to keep current" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-amber-500 outline-none" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Edit Texts, Photos & Links -->
+        <div class="bg-white rounded-3xl p-5 sm:p-7 border border-stone-200 shadow-sm space-y-6">
+          <h4 class="font-display text-lg font-bold text-stone-800 flex items-center gap-2">
+            <i data-lucide="edit-3" class="w-5 h-5 text-amber-700"></i>
+            Edit Content, Photos & Links
+          </h4>
+
+          <div>
+            <label class="block text-xs font-semibold text-stone-500 uppercase mb-1.5">Tagline / Bio Text</label>
+            <input id="edit-tagline" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-amber-500 outline-none" />
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Band Photo Upload + URL + Live Preview -->
+            <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-3">
+              <label class="block text-xs font-semibold text-stone-600 uppercase">Band Photo</label>
+              <div class="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
+                <img id="preview-band-photo" src="https://placehold.co/160x120/d6d3d1/44403c?text=Z.A.B" alt="Band photo preview" class="w-24 h-18 object-cover rounded-lg border border-stone-300 shadow-sm flex-shrink-0" />
+                <div class="flex-1 w-full space-y-2">
+                  <input id="edit-band-photo" type="url" oninput="updateAdminPreview('bandPhoto', this.value)" placeholder="Paste image URL or upload below..." class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white focus:ring-2 focus:ring-amber-500 outline-none text-xs" />
+                  <div class="flex flex-wrap items-center gap-2">
+                    <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-amber-50 text-xs font-semibold transition">
+                      <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                      Upload Photo
+                      <input type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event, 'bandPhoto')" />
+                    </label>
+                    <span id="upload-status-bandPhoto" class="text-[11px] text-emerald-700 font-medium hidden">Image ready!</span>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-stone-500 uppercase mb-1">Polaroid Caption</label>
+                <input id="edit-photo-caption" type="text" class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white focus:ring-2 focus:ring-amber-500 outline-none" />
+              </div>
+            </div>
+
+            <!-- Latest Release Artwork Upload + URL + Live Preview -->
+            <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-3">
+              <label class="block text-xs font-semibold text-stone-600 uppercase">Latest Release Artwork</label>
+              <div class="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
+                <img id="preview-album-cover" src="https://placehold.co/120x120/fde68a/78350f?text=Z.A.B" alt="Artwork preview" class="w-20 h-20 object-cover rounded-lg border border-stone-300 shadow-sm flex-shrink-0" />
+                <div class="flex-1 w-full space-y-2">
+                  <input id="edit-album-cover" type="url" oninput="updateAdminPreview('albumCover', this.value)" placeholder="Paste artwork URL or upload below..." class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white focus:ring-2 focus:ring-amber-500 outline-none text-xs" />
+                  <div class="flex flex-wrap items-center gap-2">
+                    <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-amber-50 text-xs font-semibold transition">
+                      <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                      Upload Photo
+                      <input type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event, 'albumCover')" />
+                    </label>
+                    <span id="upload-status-albumCover" class="text-[11px] text-emerald-700 font-medium hidden">Image ready!</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-stone-500 uppercase mb-1.5">Latest Song / Album Title</label>
+              <input id="edit-release-title" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-amber-500 outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-stone-500 uppercase mb-1.5">Release Subtitle</label>
+              <input id="edit-release-meta" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-amber-500 outline-none" />
+            </div>
+          </div>
+
+          <!-- Dedicated Links with One-Click Test Link Buttons -->
+          <div class="space-y-4 pt-2 border-t border-stone-100">
+            <div>
+              <label class="block text-xs font-semibold text-stone-500 uppercase mb-1.5">Latest Song / Album Link</label>
+              <div class="flex gap-2">
+                <input id="edit-release-link" type="url" placeholder="https://open.spotify.com/track/..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-amber-500 outline-none" />
+                <button type="button" onclick="testAdminLink('edit-release-link')" class="px-3.5 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 border border-stone-300 text-stone-700 font-semibold text-xs whitespace-nowrap inline-flex items-center gap-1">
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Test Link
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-stone-500 uppercase mb-1.5">Spotify Link (Profile)</label>
+              <div class="flex gap-2">
+                <input id="edit-spotify-url" type="url" placeholder="https://open.spotify.com/artist/..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-amber-500 outline-none" />
+                <button type="button" onclick="testAdminLink('edit-spotify-url')" class="px-3.5 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 font-semibold text-xs whitespace-nowrap inline-flex items-center gap-1">
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Test Link
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-stone-500 uppercase mb-1.5">Instagram Link</label>
+              <div class="flex gap-2">
+                <input id="edit-insta-url" type="url" placeholder="https://instagram.com/..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-amber-500 outline-none" />
+                <button type="button" onclick="testAdminLink('edit-insta-url')" class="px-3.5 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-800 font-semibold text-xs whitespace-nowrap inline-flex items-center gap-1">
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Test Link
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Action Row -->
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+          <button type="button" onclick="resetDefaults()" class="text-xs font-semibold text-rose-700 hover:underline">
+            Reset Site to Default
+          </button>
+          <div class="flex gap-3">
+            <button type="button" onclick="closeAdminPanel()" class="px-5 py-2.5 rounded-xl border border-stone-300 bg-white hover:bg-stone-50 text-stone-700 font-medium text-sm">
+              Back to Site
+            </button>
+            <button type="button" onclick="saveAdminChanges()" class="px-6 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold shadow-sm text-sm">
+              Save Changes
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= APPLICATION LOGIC ================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const STORAGE_KEY = 'zab_band_site_v2';
+
+    const DEFAULT_STATE = {
+      season: 'summer',
+      timeOfDay: 'day',
+      password: 'exit32',
+      isShutDown: false,
+      tagline: 'indie sounds from the mountains of new hampshire',
+      bandPhoto: 'GEM_PHOTO_678167E5-9BC1-46C7-AA07-88AAB4F99615_L0_001_B22F49F5-57A6-4D7D-BCDC-FFB63C40F928_IMG_2260.heic',
+      photoCaption: 'summer jam off exit 32, nh',
+      releaseTitle: 'Golden Hour on the Kanc',
+      releaseMeta: 'New Single • Recorded in Lincoln, NH',
+      albumCover: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=500&q=80',
+      releaseLink: 'https://open.spotify.com',
+      spotifyUrl: 'https://open.spotify.com',
+      instaUrl: 'https://www.instagram.com/zoey.abbie.bailey?gwpx=MTJkMHA4cjgyMzJhYw%3D%3D&utm_source=qr',
+      showPhoto: true,
+      showMusic: true,
+      showSpotifyBtn: true,
+      messages: []
+    };
+
+    let state = loadLocalState();
+    let db = null;
+    let auth = null;
+    let configDocRef = null;
+    let cloudSynced = false;
+
+    function updateSyncStatusUI(isSynced, customLabel) {
+      cloudSynced = isSynced;
+      const dot = document.getElementById('sync-dot');
+      const label = document.getElementById('sync-status-text');
+      if (!dot || !label) return;
+      if (isSynced) {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 inline-block';
+        label.textContent = customLabel || 'Synced to all devices';
+        label.className = 'text-emerald-300 font-medium';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400 inline-block';
+        label.textContent = customLabel || 'Local mode';
+        label.className = 'text-amber-200 font-medium';
+      }
+    }
+
+    async function initCloudSync() {
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+          updateSyncStatusUI(false, 'Local mode');
+          return;
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        // Auth before Firestore operations
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        if (!auth.currentUser) {
+          updateSyncStatusUI(false, 'Local mode');
+          return;
+        }
+
+        configDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'site_config', 'main');
+
+        // Real-time listener across all devices
+        onSnapshot(
+          configDocRef,
+          (snap) => {
+            if (snap.exists()) {
+              state = { ...DEFAULT_STATE, ...snap.data(), isShutDown: false };
+              saveLocalState();
+              renderSite();
+            } else {
+              // Seed initial document
+              setDoc(configDocRef, state).catch(err => console.warn('Seed error:', err));
+            }
+            updateSyncStatusUI(true, 'Synced to all devices');
+          },
+          (error) => {
+            console.warn('Firestore listener error:', error);
+            updateSyncStatusUI(false, 'Local mode');
+          }
+        );
+      } catch (e) {
+        console.warn('Cloud sync unavailable, using local mode:', e);
+        updateSyncStatusUI(false, 'Local mode');
+      }
+    }
+
+    function loadLocalState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          return { ...DEFAULT_STATE, ...parsed, isShutDown: false };
+        }
+      } catch (e) {
+        console.warn('Could not load localStorage:', e);
+      }
+      return { ...DEFAULT_STATE, isShutDown: false };
+    }
+
+    function saveLocalState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Could not save localStorage:', e);
+      }
+    }
+
+    async function persistState() {
+      saveLocalState();
+      if (configDocRef && auth?.currentUser) {
+        try {
+          await setDoc(configDocRef, state);
+          updateSyncStatusUI(true, 'Synced to all devices');
+        } catch (e) {
+          console.warn('Cloud save failed:', e);
+          updateSyncStatusUI(false, 'Local mode');
+        }
+      }
+    }
+
+    // Apply all state data to DOM
+    function renderSite() {
+      const setText = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+      const setSrc = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.src = val;
+      };
+      const setHref = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.href = val;
+      };
+      const setHidden = (id, hidden) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('hidden', hidden);
+      };
+
+      // Texts
+      setText('display-tagline', state.tagline);
+      setSrc('display-band-photo', state.bandPhoto);
+      setText('display-photo-caption', state.photoCaption);
+      setText('display-release-title', state.releaseTitle);
+      setText('display-release-meta', state.releaseMeta);
+      setSrc('display-album-cover', state.albumCover);
+
+      // Links
+      setHref('display-release-link', state.releaseLink);
+      setHref('display-spotify-profile-btn', state.spotifyUrl);
+      setHref('display-insta-btn', state.instaUrl);
+      setHref('nav-insta', state.instaUrl);
+      setHref('contact-insta-link', state.instaUrl);
+      setHref('contact-spotify-link', state.spotifyUrl);
+
+      // Visibility Toggles ("Add or Shut Down")
+      setHidden('section-photo', !state.showPhoto);
+      setHidden('section-music', !state.showMusic);
+      setHidden('display-spotify-profile-btn', !state.showSpotifyBtn);
+
+      // Whole-Website Shutdown State (explicitly enforce online by default)
+      const isDown = state.isShutDown === true;
+      document.body.classList.toggle('site-shutdown', isDown);
+      const shutdownEl = document.getElementById('shutdown-overlay');
+      if (shutdownEl) {
+        shutdownEl.classList.toggle('hidden', !isDown);
+      }
+      setHidden('main-header', isDown);
+      setHidden('main-content', isDown);
+
+      updateShutdownAdminUI();
+
+      // Season Theme & Time of Day
+      applySeasonVisuals(state.season, state.timeOfDay || 'day');
+    }
+
+    function updateShutdownAdminUI() {
+      const card = document.getElementById('shutdown-control-card');
+      const title = document.getElementById('shutdown-status-title');
+      const desc = document.getElementById('shutdown-status-desc');
+      const btn = document.getElementById('toggle-shutdown-btn');
+      const icon = document.getElementById('shutdown-icon');
+
+      if (!card || !btn) return;
+
+      if (state.isShutDown) {
+        card.className = 'bg-emerald-50/90 rounded-2xl p-4 border border-emerald-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+        title.textContent = 'Website Status: Shut Down';
+        desc.textContent = 'Visitors currently see the "come back later" screen.';
+        btn.textContent = 'Bring Website Back Online';
+        btn.className = 'px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold shadow-sm transition text-xs sm:text-sm whitespace-nowrap';
+        if (icon) icon.setAttribute('class', 'w-4 h-4 text-emerald-700');
+      } else {
+        card.className = 'bg-rose-50/90 rounded-2xl p-4 border border-rose-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+        title.textContent = 'Website Status: Online';
+        desc.textContent = 'Shut down the entire site to display a "come back later" screen.';
+        btn.textContent = 'Shut Down Website';
+        btn.className = 'px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold shadow-sm transition text-xs sm:text-sm whitespace-nowrap';
+        if (icon) icon.setAttribute('class', 'w-4 h-4 text-rose-600');
+      }
+    }
+
+    function toggleWebsiteShutdown() {
+      state.isShutDown = !state.isShutDown;
+      persistState();
+      renderSite();
+    }
+
+    function setTimeOfDay(newTime) {
+      state.timeOfDay = newTime;
+      persistState();
+      applySeasonVisuals(state.season, newTime);
+    }
+
+    function buildNightStars(container) {
+      if (container.children.length > 0) return;
+      for (let i = 0; i < 42; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        const size = 1.5 + Math.random() * 2.5;
+        star.style.width = `${size}px`;
+        star.style.height = `${size}px`;
+        star.style.top = `${Math.random() * 58}vh`;
+        star.style.left = `${Math.random() * 100}vw`;
+        star.style.animationDuration = `${2 + Math.random() * 4}s`;
+        star.style.animationDelay = `${Math.random() * 4}s`;
+        container.appendChild(star);
+      }
+    }
+
+    // Switch Seasonal Background & Animated Elements
+    function applySeasonVisuals(season, timeOfDay = state.timeOfDay || 'day') {
+      const isNight = timeOfDay === 'night';
+      document.body.className = `season-${season} time-${timeOfDay} antialiased relative ${isNight ? 'text-slate-100' : 'text-stone-800'}`;
+      const seasonBadge = document.getElementById('season-badge');
+      if (seasonBadge) seasonBadge.textContent = isNight ? `${season} • night` : season;
+
+      const mtnBack = document.getElementById('mtn-back');
+      const mtnMid = document.getElementById('mtn-mid');
+      const mtnFront = document.getElementById('mtn-front');
+
+      const sun = document.getElementById('summer-sun');
+      const moon = document.getElementById('night-moon');
+      const stars = document.getElementById('night-stars');
+      const flowers = document.getElementById('spring-flowers');
+      const skiers = document.getElementById('winter-skiers');
+      const caps = document.getElementById('winter-caps');
+      const particles = document.getElementById('particle-layer');
+
+      // Reset all seasonal elements safely
+      if (sun) sun.classList.add('hidden');
+      if (moon) moon.classList.toggle('hidden', !isNight);
+      if (stars) stars.classList.toggle('hidden', !isNight);
+      if (flowers) flowers.classList.add('hidden');
+      if (skiers) skiers.classList.add('hidden');
+      if (caps) caps.classList.add('hidden');
+      if (particles) particles.innerHTML = '';
+
+      if (isNight && stars) {
+        buildNightStars(stars);
+      }
+
+      if (season === 'summer') {
+        if (mtnBack) mtnBack.setAttribute('fill', isNight ? '#0f2f24' : '#15803d');
+        if (mtnMid) mtnMid.setAttribute('fill', isNight ? '#0c241b' : '#166534');
+        if (mtnFront) mtnFront.setAttribute('fill', isNight ? '#081912' : '#14532d');
+        if (!isNight && sun) sun.classList.remove('hidden');
+      } else if (season === 'spring') {
+        if (mtnBack) mtnBack.setAttribute('fill', isNight ? '#19382e' : '#4ade80');
+        if (mtnMid) mtnMid.setAttribute('fill', isNight ? '#122b23' : '#22c55e');
+        if (mtnFront) mtnFront.setAttribute('fill', isNight ? '#0b1e18' : '#15803d');
+        if (flowers) {
+          flowers.classList.remove('hidden');
+          buildSpringFlowers(flowers);
+        }
+      } else if (season === 'fall') {
+        if (mtnBack) mtnBack.setAttribute('fill', isNight ? '#3d1d17' : '#c2410c');
+        if (mtnMid) mtnMid.setAttribute('fill', isNight ? '#2b130e' : '#9a3412');
+        if (mtnFront) mtnFront.setAttribute('fill', isNight ? '#1c0c08' : '#78350f');
+        if (particles) buildFallingLeaves(particles);
+      } else if (season === 'winter') {
+        if (mtnBack) mtnBack.setAttribute('fill', isNight ? '#1e293b' : '#475569');
+        if (mtnMid) mtnMid.setAttribute('fill', isNight ? '#334155' : '#64748b');
+        if (mtnFront) mtnFront.setAttribute('fill', isNight ? '#475569' : '#e2e8f0');
+        if (caps) caps.classList.remove('hidden');
+        if (skiers) skiers.classList.remove('hidden');
+        if (particles) buildSnowfall(particles);
+      }
+
+      // Highlight active season button inside Admin
+      document.querySelectorAll('.season-btn').forEach(btn => {
+        const isActive = btn.dataset.seasonBtn === season;
+        btn.classList.toggle('ring-2', isActive);
+        btn.classList.toggle('ring-amber-600', isActive);
+        btn.classList.toggle('bg-amber-50', isActive);
+      });
+
+      // Highlight active time-of-day button inside Admin
+      document.querySelectorAll('.time-btn').forEach(btn => {
+        const isActive = btn.dataset.timeBtn === timeOfDay;
+        btn.classList.toggle('ring-2', isActive);
+        btn.classList.toggle('ring-indigo-600', isActive);
+        btn.classList.toggle('bg-indigo-50', isActive);
+      });
+    }
+
+    function buildSpringFlowers(container) {
+      if (container.children.length > 0) return;
+      const colors = ['#f472b6', '#fbbf24', '#ffffff', '#c084fc', '#fb7185'];
+      for (let i = 0; i < 14; i++) {
+        const color = colors[i % colors.length];
+        const height = 42 + (i % 3) * 14;
+        const delay = (i * 0.25).toFixed(2);
+        const wrapper = document.createElement('div');
+        wrapper.className = 'animate-sway';
+        wrapper.style.animationDelay = `${delay}s`;
+        wrapper.innerHTML = `
+          <svg width="32" height="${height}" viewBox="0 0 32 ${height}" fill="none">
+            <path d="M16 ${height} Q14 ${height/2} 16 14" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="16" cy="12" r="5" fill="${color}" />
+            <circle cx="10" cy="10" r="4" fill="${color}" opacity="0.9" />
+            <circle cx="22" cy="10" r="4" fill="${color}" opacity="0.9" />
+            <circle cx="12" cy="16" r="4" fill="${color}" opacity="0.9" />
+            <circle cx="20" cy="16" r="4" fill="${color}" opacity="0.9" />
+            <circle cx="16" cy="12" r="3.2" fill="#facc15" />
+          </svg>
+        `;
+        container.appendChild(wrapper);
+      }
+    }
+
+    function buildFallingLeaves(container) {
+      const leafEmojis = ['🍁', '🍂', '🍃'];
+      for (let i = 0; i < 18; i++) {
+        const el = document.createElement('div');
+        el.className = 'falling-leaf text-xl sm:text-2xl';
+        el.textContent = leafEmojis[i % leafEmojis.length];
+        el.style.left = `${Math.random() * 100}vw`;
+        el.style.animationDuration = `${6 + Math.random() * 6}s`;
+        el.style.animationDelay = `${Math.random() * 6}s`;
+        container.appendChild(el);
+      }
+    }
+
+    function buildSnowfall(container) {
+      for (let i = 0; i < 36; i++) {
+        const el = document.createElement('div');
+        el.className = 'snowflake';
+        const size = 3 + Math.random() * 6;
+        el.style.width = `${size}px`;
+        el.style.height = `${size}px`;
+        el.style.left = `${Math.random() * 100}vw`;
+        el.style.animationDuration = `${5 + Math.random() * 7}s`;
+        el.style.animationDelay = `${Math.random() * 6}s`;
+        container.appendChild(el);
+      }
+    }
+
+    // Navigation between Home and Contact
+    function switchPage(page) {
+      const isHome = page === 'home';
+      document.getElementById('page-home').classList.toggle('hidden', !isHome);
+      document.getElementById('page-contact').classList.toggle('hidden', isHome);
+
+      const navHome = document.getElementById('nav-home');
+      const navContact = document.getElementById('nav-contact');
+
+      if (isHome) {
+        navHome.className = 'px-2.5 py-1.5 rounded-lg bg-stone-800 text-amber-50 transition';
+        navContact.className = 'px-2.5 py-1.5 rounded-lg text-stone-700 hover:bg-stone-800/10 transition';
+      } else {
+        navContact.className = 'px-2.5 py-1.5 rounded-lg bg-stone-800 text-amber-50 transition';
+        navHome.className = 'px-2.5 py-1.5 rounded-lg text-stone-700 hover:bg-stone-800/10 transition';
+      }
+    }
+
+    // Contact Form Submission
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const form = e.target;
+      const nameInput = form.querySelector('input[type="text"]');
+      const emailInput = form.querySelector('input[type="email"]');
+      const messageInput = form.querySelector('textarea');
+
+      const newMsg = {
+        id: Date.now().toString(),
+        name: nameInput ? nameInput.value.trim() : 'Anonymous',
+        email: emailInput ? emailInput.value.trim() : '',
+        message: messageInput ? messageInput.value.trim() : '',
+        timestamp: new Date().toLocaleString()
+      };
+
+      if (!Array.isArray(state.messages)) state.messages = [];
+      state.messages.unshift(newMsg);
+      persistState();
+      renderInbox();
+
+      form.reset();
+      const banner = document.getElementById('contact-success');
+      banner.classList.remove('hidden');
+      setTimeout(() => banner.classList.add('hidden'), 5000);
+    }
+
+    function renderInbox() {
+      const container = document.getElementById('admin-inbox-list');
+      const badge = document.getElementById('inbox-count-badge');
+      if (!container || !badge) return;
+
+      const msgs = Array.isArray(state.messages) ? state.messages : [];
+      badge.textContent = msgs.length;
+
+      if (msgs.length === 0) {
+        container.innerHTML = `<p class="text-center text-stone-400 text-sm py-8">No messages yet. When someone submits the contact form, it will show up right here!</p>`;
+        return;
+      }
+
+      container.innerHTML = msgs.map(msg => `
+        <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 flex flex-col gap-2">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <span class="font-semibold text-stone-900">${escapeHtml(msg.name)}</span>
+              <span class="text-xs text-stone-500 ml-2">${escapeHtml(msg.email)}</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-[11px] text-stone-400">${escapeHtml(msg.timestamp)}</span>
+              <button type="button" onclick="deleteInboxMessage('${msg.id}')" class="text-xs text-rose-600 hover:text-rose-800 font-semibold">
+                Delete
+              </button>
+            </div>
+          </div>
+          <p class="text-sm text-stone-700 whitespace-pre-wrap">${escapeHtml(msg.message)}</p>
+        </div>
+      `).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function deleteInboxMessage(id) {
+      if (!Array.isArray(state.messages)) return;
+      state.messages = state.messages.filter(m => m.id !== id);
+      persistState();
+      renderInbox();
+    }
+
+    function clearInboxMessages() {
+      state.messages = [];
+      persistState();
+      renderInbox();
+    }
+
+    // Admin Auth Flow
+    function openAdminAuth() {
+      document.getElementById('admin-auth-error').classList.add('hidden');
+      document.getElementById('admin-password-input').value = '';
+      document.getElementById('admin-auth-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('admin-password-input').focus(), 50);
+    }
+
+    function closeAdminAuth() {
+      document.getElementById('admin-auth-modal').classList.add('hidden');
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const input = document.getElementById('admin-password-input').value;
+      if (input === state.password) {
+        closeAdminAuth();
+        openAdminPanel();
+      } else {
+        document.getElementById('admin-auth-error').classList.remove('hidden');
+      }
+    }
+
+    // Admin Dashboard
+    function openAdminPanel() {
+      document.getElementById('edit-tagline').value = state.tagline;
+      document.getElementById('edit-band-photo').value = state.bandPhoto;
+      document.getElementById('preview-band-photo').src = state.bandPhoto;
+      document.getElementById('edit-photo-caption').value = state.photoCaption;
+      document.getElementById('edit-release-title').value = state.releaseTitle;
+      document.getElementById('edit-release-meta').value = state.releaseMeta;
+      document.getElementById('edit-album-cover').value = state.albumCover;
+      document.getElementById('preview-album-cover').src = state.albumCover;
+      document.getElementById('edit-release-link').value = state.releaseLink;
+      document.getElementById('edit-spotify-url').value = state.spotifyUrl;
+      document.getElementById('edit-insta-url').value = state.instaUrl;
+      document.getElementById('edit-new-password').value = '';
+
+      document.getElementById('upload-status-bandPhoto').classList.add('hidden');
+      document.getElementById('upload-status-albumCover').classList.add('hidden');
+
+      document.getElementById('toggle-photo').checked = state.showPhoto;
+      document.getElementById('toggle-music').checked = state.showMusic;
+      document.getElementById('toggle-spotify-btn').checked = state.showSpotifyBtn;
+
+      document.getElementById('admin-save-toast').classList.add('hidden');
+      document.getElementById('admin-panel-modal').classList.remove('hidden');
+      applySeasonVisuals(state.season, state.timeOfDay || 'day');
+      updateSyncStatusUI(cloudSynced);
+      renderInbox();
+      lucide.createIcons();
+    }
+
+    function updateAdminPreview(field, url) {
+      const previewId = field === 'bandPhoto' ? 'preview-band-photo' : 'preview-album-cover';
+      const img = document.getElementById(previewId);
+      if (img && url) img.src = url;
+    }
+
+    function handlePhotoUpload(event, field) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxDim = field === 'bandPhoto' ? 800 : 500;
+          let { width, height } = img;
+          if (width > maxDim || height > maxDim) {
+            if (width > height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+
+          if (field === 'bandPhoto') {
+            document.getElementById('edit-band-photo').value = dataUrl;
+            document.getElementById('preview-band-photo').src = dataUrl;
+            document.getElementById('upload-status-bandPhoto').classList.remove('hidden');
+          } else {
+            document.getElementById('edit-album-cover').value = dataUrl;
+            document.getElementById('preview-album-cover').src = dataUrl;
+            document.getElementById('upload-status-albumCover').classList.remove('hidden');
+          }
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function testAdminLink(inputId) {
+      const url = document.getElementById(inputId)?.value.trim();
+      if (url) {
+        window.open(url, '_blank', 'noopener,noreferrer');
+      }
+    }
+
+    function closeAdminPanel() {
+      document.getElementById('admin-panel-modal').classList.add('hidden');
+    }
+
+    function logoutAdmin() {
+      closeAdminPanel();
+    }
+
+    function setSeason(newSeason) {
+      state.season = newSeason;
+      persistState();
+      applySeasonVisuals(newSeason, state.timeOfDay || 'day');
+    }
+
+    function saveAdminChanges() {
+      state.tagline = document.getElementById('edit-tagline').value.trim() || DEFAULT_STATE.tagline;
+      state.bandPhoto = document.getElementById('edit-band-photo').value.trim() || DEFAULT_STATE.bandPhoto;
+      state.photoCaption = document.getElementById('edit-photo-caption').value.trim() || DEFAULT_STATE.photoCaption;
+      state.releaseTitle = document.getElementById('edit-release-title').value.trim() || DEFAULT_STATE.releaseTitle;
+      state.releaseMeta = document.getElementById('edit-release-meta').value.trim() || DEFAULT_STATE.releaseMeta;
+      state.albumCover = document.getElementById('edit-album-cover').value.trim() || DEFAULT_STATE.albumCover;
+      state.releaseLink = document.getElementById('edit-release-link').value.trim() || DEFAULT_STATE.releaseLink;
+      state.spotifyUrl = document.getElementById('edit-spotify-url').value.trim() || DEFAULT_STATE.spotifyUrl;
+      state.instaUrl = document.getElementById('edit-insta-url').value.trim() || DEFAULT_STATE.instaUrl;
+
+      state.showPhoto = document.getElementById('toggle-photo').checked;
+      state.showMusic = document.getElementById('toggle-music').checked;
+      state.showSpotifyBtn = document.getElementById('toggle-spotify-btn').checked;
+
+      const newPass = document.getElementById('edit-new-password').value.trim();
+      if (newPass) {
+        state.password = newPass;
+      }
+
+      persistState();
+      renderSite();
+
+      const toast = document.getElementById('admin-save-toast');
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3000);
+    }
+
+    function resetDefaults() {
+      state = { ...DEFAULT_STATE };
+      persistState();
+      renderSite();
+      openAdminPanel();
+    }
+
+    // Expose functions used by inline HTML event handlers
+    Object.assign(window, {
+      switchPage,
+      handleContactSubmit,
+      openAdminAuth,
+      closeAdminAuth,
+      handleAdminLogin,
+      openAdminPanel,
+      closeAdminPanel,
+      logoutAdmin,
+      setSeason,
+      setTimeOfDay,
+      toggleWebsiteShutdown,
+      saveAdminChanges,
+      resetDefaults,
+      testAdminLink,
+      deleteInboxMessage,
+      clearInboxMessages,
+      updateAdminPreview,
+      handlePhotoUpload
+    });
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      state.isShutDown = false;
+      saveLocalState();
+      renderSite();
+      lucide.createIcons();
+      initCloudSync();
+    });
+  </script>
+</body>
+</html>
